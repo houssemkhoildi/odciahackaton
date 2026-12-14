@@ -1,0 +1,316 @@
+
+==============================================================================
+T1 AUDIT - START
+==============================================================================
+data dir       : /home/ec2-user/cx_pulse_2026/data/t1
+cutoff month   : 202609
+target         : churn_oct
+python         : 3.9.25
+pandas / numpy : 2.3.3 / 2.0.2
+train             : OK       data/t1/train.csv  (5.79 MB)
+test              : OK       data/t1/test.csv  (2.39 MB)
+sample_submission : OK       data/t1/sample_submission.csv  (2.39 MB)
+bss_history       : OK       data/t1/bss_history.csv  (461.61 MB)
+
+==============================================================================
+train: shape=(111307, 3)
+==============================================================================
+columns: ['msisdn', 'ligne_pdt', 'churn_oct']
+            dtype  non_null  missing_pct  n_unique
+msisdn     object    111307          0.0    111307
+ligne_pdt  object    111307          0.0         2
+churn_oct   int64    111307          0.0         2
+duplicate rows: 0
+duplicate keys (first 5 cols): 0
+target churn_oct: mean=0.026153 positives=2911 / 111307
+
+==============================================================================
+test: shape=(47750, 2)
+==============================================================================
+columns: ['msisdn', 'ligne_pdt']
+            dtype  non_null  missing_pct  n_unique
+msisdn     object     47750          0.0     47750
+ligne_pdt  object     47750          0.0         2
+duplicate rows: 0
+duplicate keys (first 5 cols): 0
+
+==============================================================================
+sample_submission: shape=(47750, 2)
+==============================================================================
+columns: ['msisdn', 'score']
+          dtype  non_null  missing_pct  n_unique
+msisdn   object     47750          0.0     47750
+score   float64     47750          0.0         1
+duplicate rows: 0
+duplicate keys (first 5 cols): 0
+resolved target: churn_oct
+join keys: ['msisdn', 'ligne_pdt']
+id-like columns: ['msisdn', 'ligne_pdt']
+history columns (47): ['month', 'msisdn', 'life_time', 'offer_name', 'type_offre', 'ligne_pdt', 'prgname', 'contract_status', 'flag_facturation', 'flag_30', 'churn_max', 'churn_mobile', 'localisation', 'site', 'entity_name', 'entity_type_name', 'usage_voix', 'total_in', 'outgoing_contacts', 'incoming_contacts', 'total_contacts', 'outgoing_messages', 'incoming_messages', 'total_usage_data', 'total_option', 'total_sos', 'total_bonus', 'total_transfert', 'total_forfait', 'total_others', 'revenu_op_voix', 'revenu_op_data', 'revenu_op_2en1', 'montant_remb_sos_data', 'montant_remb_sos_voix', 'montant_remb_sos_2en1', 'montant_achat_sos_data', 'montant_achat_sos_voix', 'montant_achat_sos_2en1', 'rev_data', 'total_rev_rbt', 'revenu_conso', 'total_rev_api', 'total_rev_vas', 'revenu_total', 'total_recharge', 'contrat_change']
+history join keys: ['msisdn', 'ligne_pdt']
+categorical columns (7): ['offer_name', 'type_offre', 'prgname', 'contract_status', 'localisation', 'site', 'entity_type_name']
+numeric columns (29): ['life_time', 'flag_30', 'churn_max', 'churn_mobile', 'usage_voix', 'total_in', 'total_usage_data', 'total_option', 'total_sos', 'total_bonus', 'total_transfert', 'total_forfait', 'total_others', 'revenu_op_voix', 'revenu_op_data', 'revenu_op_2en1', 'montant_remb_sos_data', 'montant_remb_sos_voix', 'montant_remb_sos_2en1', 'montant_achat_sos_data', 'montant_achat_sos_voix', 'montant_achat_sos_2en1', 'rev_data', 'total_rev_rbt', 'revenu_conso', 'total_rev_api', 'total_rev_vas', 'revenu_total', 'total_recharge']
+numeric parse ratios (lowest 15):
+outgoing_messages    0.118180
+incoming_messages    0.240965
+outgoing_contacts    0.246765
+total_contacts       0.246765
+incoming_contacts    0.246765
+flag_facturation     0.569000
+life_time            0.922400
+flag_30              1.000000
+total_in             1.000000
+usage_voix           1.000000
+churn_mobile         1.000000
+churn_max            1.000000
+total_usage_data     1.000000
+total_option         1.000000
+total_sos            1.000000
+
+==============================================================================
+HISTORY SAMPLE: missing rates / cardinalities
+==============================================================================
+missing % (top 30):
+outgoing_messages    88.1820
+incoming_messages    75.9035
+outgoing_contacts    75.3235
+total_contacts       75.3235
+incoming_contacts    75.3235
+flag_facturation     43.1000
+localisation          9.9330
+site                  9.9330
+entity_name           7.7765
+entity_type_name      7.7765
+life_time             7.7600
+prgname               0.0000
+ligne_pdt             0.0000
+month                 0.0000
+msisdn                0.0000
+churn_mobile          0.0000
+contract_status       0.0000
+flag_30               0.0000
+churn_max             0.0000
+offer_name            0.0000
+type_offre            0.0000
+total_in              0.0000
+usage_voix            0.0000
+total_usage_data      0.0000
+total_option          0.0000
+total_sos             0.0000
+total_bonus           0.0000
+total_transfert       0.0000
+total_forfait         0.0000
+total_others          0.0000
+categorical cardinalities:
+  offer_name               nunique=      48  missing=  0.00%  top={'MAXBOX 5G': 91390, 'Offre Edawa5': 40337, 'Offre Dummy': 14999}
+  type_offre               nunique=       3  missing=  0.00%  top={'HYBRIDE': 113960, 'PREPAYE': 85981, 'POSTPAYE': 59}
+  prgname                  nunique=      12  missing=  0.00%  top={'Grand public': 157229, 'Prepaid': 15341, 'Pro': 14047}
+  contract_status          nunique=       3  missing=  0.00%  top={'a': 161278, 's': 31228, 'd': 7494}
+  localisation             nunique=      24  missing=  9.93%  top={'TUNIS': 42115, 'ARIANA': 23901, nan: 19866}
+  site                     nunique=    2447  missing=  9.93%  top={nan: 19866, 'Z72_0110': 799, 'Z10_0038': 726}
+  entity_type_name         nunique=      11  missing=  7.78%  top={'FRANCHISE': 71743, 'BOUTIQUE': 42999, 'INDIRECT': 33536}
+numeric summary (sample):
+                           count          mean           std      min   1%           50%           99%           max
+life_time               184480.0  2.053054e+01  3.057989e+01   0.0000  1.0  9.000000e+00  1.260000e+02  1.940000e+02
+flag_30                 200000.0  7.103150e-01  4.536173e-01   0.0000  0.0  1.000000e+00  1.000000e+00  1.000000e+00
+churn_max               200000.0  9.355000e-03  9.626801e-02   0.0000  0.0  0.000000e+00  0.000000e+00  1.000000e+00
+churn_mobile            200000.0  3.097000e-02  1.732369e-01   0.0000  0.0  0.000000e+00  1.000000e+00  1.000000e+00
+usage_voix              200000.0  4.770059e+01  2.349054e+02   0.0000  0.0  0.000000e+00  1.055622e+03  1.193368e+04
+total_in                200000.0  4.160429e+01  1.669376e+02   0.0000  0.0  0.000000e+00  7.550677e+02  5.806000e+03
+total_usage_data        200000.0  1.821267e+08  2.966828e+08   0.0000  0.0  2.565378e+07  1.286521e+09  1.056802e+10
+total_option            200000.0  4.581297e+05  3.427119e+06   0.0000  0.0  0.000000e+00  1.268554e+07  2.163884e+08
+total_sos               200000.0  8.733729e+04  7.309854e+05   0.0000  0.0  0.000000e+00  2.494464e+06  4.765283e+07
+total_bonus             200000.0  5.911526e+04  4.295890e+05   0.0000  0.0  0.000000e+00  1.803428e+06  3.149188e+07
+total_transfert         200000.0  1.190963e+04  2.575428e+05   0.0000  0.0  0.000000e+00  0.000000e+00  3.149188e+07
+total_forfait           200000.0  9.518871e+05  4.999713e+06   0.0000  0.0  0.000000e+00  2.624180e+07  8.912896e+07
+total_others            200000.0  1.805701e+08  2.975227e+08   0.0000  0.0  6.995401e+06  1.286521e+09  1.056802e+10
+revenu_op_voix          200000.0  8.648965e-03  3.444506e-01   0.0000  0.0  0.000000e+00  0.000000e+00  3.988980e+01
+revenu_op_data          200000.0  8.194039e-01  4.565082e+00   0.0000  0.0  0.000000e+00  2.143310e+01  1.607489e+02
+revenu_op_2en1          200000.0  4.165034e-03  2.929966e-01   0.0000  0.0  0.000000e+00  0.000000e+00  5.358270e+01
+montant_remb_sos_data   200000.0  1.110140e-01  1.113153e+00   0.0000  0.0  0.000000e+00  3.393600e+00  9.555620e+01
+montant_remb_sos_voix   200000.0  6.505252e-02  5.827701e-01   0.0000  0.0  0.000000e+00  2.262200e+00  2.708890e+01
+montant_remb_sos_2en1   200000.0  1.625071e-01  1.742307e+00   0.0000  0.0  0.000000e+00  4.882200e+00  1.377677e+02
+montant_achat_sos_data  200000.0  9.680596e-02  9.122231e-01   0.0000  0.0  0.000000e+00  3.482900e+00  6.365670e+01
+montant_achat_sos_voix  200000.0  5.585175e-02  4.948892e-01   0.0000  0.0  0.000000e+00  2.083700e+00  2.708890e+01
+montant_achat_sos_2en1  200000.0  1.980054e-01  1.848841e+00   0.0000  0.0  0.000000e+00  5.298800e+00  1.377677e+02
+rev_data                200000.0  4.363763e-03  1.617999e-01 -38.3120  0.0  0.000000e+00  0.000000e+00  1.783400e+01
+total_rev_rbt           200000.0  7.933860e-03  9.827006e-02   0.0000  0.0  0.000000e+00  2.976000e-01  6.042700e+00
+revenu_conso            200000.0  1.989613e-01  1.259104e+00   0.0000  0.0  0.000000e+00  5.072800e+00  1.083146e+02
+total_rev_api           200000.0  1.563725e-01  1.256941e+00   0.0000  0.0  0.000000e+00  4.465600e+00  1.220443e+02
+total_rev_vas           200000.0  6.160500e-06  2.755059e-03   0.0000  0.0  0.000000e+00  0.000000e+00  1.232100e+00
+revenu_total            200000.0  1.545231e+00  6.362889e+00 -28.2027  0.0  0.000000e+00  3.243170e+01  1.756391e+02
+total_recharge          200000.0  1.542918e+00  6.380902e+00   0.0000  0.0  0.000000e+00  3.274480e+01  1.756327e+02
+
+==============================================================================
+HISTORY: month distribution and key coverage
+==============================================================================
+history rows: 1,483,547  (bad month values: 0)
+month counts:
+202601    127521
+202602    137884
+202603    147734
+202604    159901
+202605    159863
+202606    159850
+202607    159840
+202608    159828
+202609    159814
+202610    111312
+months > cutoff: 111,312
+unique keys any month : 159,924
+unique keys @ cutoff  : 159,814
+unique keys last 3m   : 159,842
+train join coverage: any=100.00% (111,307/111,307)  cutoff=100.00%  last3m=100.00%
+test join coverage: any=100.00% (47,750/47,750)  cutoff=100.00%  last3m=100.00%
+train/test key overlap: 0.00% of train keys are in test
+
+==============================================================================
+TARGET vs RECENCY / ACTIVITY
+==============================================================================
+target rate by last_month:
+              count      mean
+_last_month                  
+202609       111307  0.026153
+target rate by gap bucket:
+                count      mean
+_gap_bin                       
+(-1.001, 0.0]  111307  0.026153
+(0.0, 1.0]          0       NaN
+(1.0, 2.0]          0       NaN
+(2.0, 3.0]          0       NaN
+(3.0, 5.0]          0       NaN
+(5.0, 12.0]         0       NaN
+(12.0, 999.0]       0       NaN
+target rate by n_months bucket:
+                count      mean
+_n_bin                         
+(-0.001, 1.0]       0       NaN
+(1.0, 3.0]          6  0.000000
+(3.0, 6.0]       8404  0.024512
+(6.0, 9.0]     102897  0.026288
+(9.0, 12.0]         0       NaN
+(12.0, 18.0]        0       NaN
+(18.0, 999.0]       0       NaN
+target rate by presence in each month (is the key present that month?):
+ month  coverage_pct  target_mean_present  target_mean_absent  n_present
+202601     79.839543             0.026894            0.023217      88867
+202602     86.247945             0.026323            0.025087      96000
+202603     92.444321             0.026288            0.024495     102897
+202604     99.986524             0.026147            0.066667     111292
+202605     99.992813             0.026155            0.000000     111299
+202606     99.994610             0.026154            0.000000     111301
+202607     99.998203             0.026153            0.000000     111305
+202608    100.000000             0.026153                 NaN     111307
+202609    100.000000             0.026153                 NaN     111307
+
+==============================================================================
+TRAIN COLUMN / TARGET CORRELATIONS (Spearman)
+==============================================================================
+Empty DataFrame
+Columns: [col, spearman, non_null]
+Index: []
+
+==============================================================================
+HISTORY: last snapshot and aggregates
+==============================================================================
+loading history (<= 202609) with 39 columns ...
+  chunk  1: +231,271 rows, total=231,271, mem=1028 MB
+  chunk  2: +231,199 rows, total=462,470, mem=1028 MB
+  chunk  3: +231,294 rows, total=693,764, mem=1028 MB
+  chunk  4: +231,290 rows, total=925,054, mem=1028 MB
+  chunk  5: +231,276 rows, total=1,156,330, mem=1028 MB
+  chunk  6: +215,905 rows, total=1,372,235, mem=1028 MB
+history loaded: (1372235, 39), mem=1028 MB
+computing full-history mean/max/min ...
+computing last-3m mean ...
+computing last-6m mean/std ...
+feature frame: (159924, 221), mem=1579 MB
+last-snapshot feature correlations with target (top 30):
+             feature  spearman  coverage
+total_recharge_mean3  0.140339       1.0
+  revenu_total_mean3  0.133970       1.0
+revenu_op_data_mean3  0.130186       1.0
+ total_recharge_std6  0.130005       1.0
+  revenu_conso_mean3  0.126998       1.0
+   revenu_conso_std6  0.125272       1.0
+        flag_30_std6  0.124870       1.0
+total_recharge_mean6  0.124671       1.0
+        revenu_total  0.124237       1.0
+  revenu_conso_mean6  0.122904       1.0
+   revenu_total_std6  0.115779       1.0
+    revenu_conso_max  0.114764       1.0
+   revenu_conso_mean  0.113646       1.0
+  total_recharge_max  0.113518       1.0
+      total_in_mean3  0.112738       1.0
+ revenu_op_data_std6  0.112435       1.0
+ total_recharge_mean  0.111933       1.0
+revenu_op_data_mean6  0.111240       1.0
+  revenu_total_mean6  0.111128       1.0
+    total_bonus_std6  0.108134       1.0
+  total_option_mean3  0.107604       1.0
+        revenu_conso  0.107567       1.0
+     total_bonus_max  0.107251       1.0
+             flag_30  0.106702       1.0
+   total_bonus_mean6  0.106396       1.0
+    total_bonus_mean  0.105835       1.0
+  revenu_op_data_max  0.104443       1.0
+ revenu_op_data_mean  0.104371       1.0
+            total_in  0.104040       1.0
+   total_option_std6  0.103391       1.0
+target rate by last churn_max:
+            count      mean
+churn_max                  
+0.0        110098  0.026177
+1.0          1209  0.023987
+target rate by last churn_mobile:
+               count      mean
+churn_mobile                  
+0.0           107805  0.026641
+1.0             3502  0.011136
+
+==============================================================================
+BASELINE LIGHTGBM (80/20 holdout) + FEATURE IMPORTANCE
+==============================================================================
+holdout PR-AUC: 0.43484  (best_iter=129)
+top 35 features by gain:
+                feature         gain  split  gain_pct
+                   site 33918.823697   1103 15.972017
+                flag_30 28206.929871     91 13.282346
+           flag_30_mean 18591.189219     82  8.754395
+   total_recharge_mean3 14915.524564     33  7.023563
+           total_in_min  9455.553248     42  4.452520
+total_usage_data_ratio3  8110.116813    127  3.818969
+        contract_status  7093.454343    149  3.340233
+               total_in  6753.813014    146  3.180299
+          flag_30_mean3  5947.902030     56  2.800804
+          flag_30_mean6  5570.156737     42  2.622928
+            total_bonus  4931.542448     24  2.322211
+             offer_name  4753.276587     58  2.238268
+       total_usage_data  4401.628213    102  2.072680
+   total_usage_data_min  4125.901224     75  1.942843
+            flag_30_min  3706.064660     10  1.745147
+         total_in_mean3  3028.888039     33  1.426271
+ total_usage_data_mean3  2282.896214     40  1.074992
+         life_time_mean  2236.793293     52  1.053282
+           flag_30_std6  2214.354347      7  1.042716
+           total_others  2204.279424     75  1.037972
+        churn_max_mean3  1861.110099     37  0.876377
+             usage_voix  1771.860884     42  0.834351
+total_usage_data_trend3  1758.633166     88  0.828122
+           churn_mobile  1624.586002     17  0.765000
+       total_others_min  1598.632920     59  0.752779
+  total_recharge_trend3  1461.636498     46  0.688269
+              life_time  1439.442249     70  0.677818
+             type_offre  1422.711005      8  0.669940
+         usage_voix_min  1353.719563     26  0.637452
+         churn_max_mean  1280.429910     33  0.602941
+      usage_voix_ratio3  1125.744522     39  0.530101
+        life_time_mean3  1104.260194      8  0.519984
+         total_recharge  1102.241303     35  0.519034
+ total_usage_data_mean6  1051.980354     30  0.495366
+    total_recharge_std6  1011.870327     11  0.476479
+
+==============================================================================
+DONE
+==============================================================================
+peak memory: 1858 MB

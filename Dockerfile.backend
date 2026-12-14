@@ -1,0 +1,30 @@
+# CX Pulse 2026 - Backend Dockerfile
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    gcc \
+    g++ \
+    libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements and install
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy source code
+COPY src/ ./src/
+COPY config/ ./config/
+COPY main.py .
+COPY run_pipeline.sh .
+
+# Create data directories
+RUN mkdir -p /app/data/raw /app/data/processed /app/data/output /app/logs
+
+# Make scripts executable
+RUN chmod +x run_pipeline.sh
+
+# Default command runs the pipeline
+CMD ["python", "main.py"]

@@ -1,0 +1,38 @@
+# CX Pulse 2026 - Calculation Engine Dependencies
+# Core Data Science
+pandas>=2.1.0
+numpy>=1.24.0
+scikit-learn>=1.3.0
+scipy>=1.11.0
+
+# Gradient Boosting
+xgboost>=2.0.0
+lightgbm>=4.1.0
+
+# Explainability
+shap>=0.42.0
+
+# Database
+duckdb>=0.9.0
+sqlalchemy>=2.0.0
+
+# Time Series
+prophet>=1.1.5
+statsmodels>=0.14.0
+
+# Utilities
+pyyaml>=6.0
+tqdm>=4.66.0
+python-dateutil>=2.8.0
+
+# Visualization (optional, for debugging)
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Type hints
+mypy>=1.5.0
+types-requests>=2.31.0

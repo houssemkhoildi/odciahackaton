@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  # Backend Calculation Engine
+  backend:
+    build:
+      context: ./cx_pulse_2026
+      dockerfile: Dockerfile.backend
+    container_name: cx-pulse-backend
+    volumes:
+      - ./cx_pulse_2026/data:/app/data
+      - ./cx_pulse_2026/logs:/app/logs
+      - ./cx_pulse_2026/config:/app/config
+    environment:
+      - PYTHONPATH=/app/src
+    command: >
+      bash -c "pip install -r requirements.txt && python main.py"
+    networks:
+      - cx-pulse-network
+
+  # AI Agent Backend
+  agent:
+    build:
+      context: ./cx_pulse_2026/agent
+      dockerfile: Dockerfile.agent
+    container_name: cx-pulse-agent
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./cx_pulse_2026/data:/app/data:ro
+      - ./cx_pulse_2026/agent:/app/agent
+    environment:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - PYTHONPATH=/app
+    command: uvicorn agent.api.main:app --host 0.0.0.0 --port 8000 --reload
+    depends_on:
+      - backend
+    networks:
+      - cx-pulse-network
+
+  # Frontend
+  frontend:
+    build:
+      context: ./cx_pulse_2026/frontend
+      dockerfile: Dockerfile.frontend
+    container_name: cx-pulse-frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./cx_pulse_2026/frontend:/app
+      - /app/node_modules
+      - /app/.next
+    environment:
+      - NEXT_PUBLIC_API_BASE=http://agent:8000
+      - AGENT_BACKEND_URL=http://agent:8000
+    command: npm run dev
+    depends_on:
+      - agent
+    networks:
+      - cx-pulse-network
+
+networks:
+  cx-pulse-network:
+    driver: bridge

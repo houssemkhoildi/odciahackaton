@@ -1,0 +1,55 @@
+{
+  "pipeline_version": "1.0.0",
+  "start_time": "2026-12-13T21:26:08.963931",
+  "end_time": "2026-12-13T21:26:08.968060",
+  "total_duration_seconds": 0.004129,
+  "status": "failed",
+  "modules": [
+    {
+      "module": "m1",
+      "status": "failed",
+      "start_time": "2026-12-13T21:26:08.965023",
+      "end_time": "2026-12-13T21:26:08.967479",
+      "duration_seconds": 0.002456,
+      "outputs": {},
+      "error": "Unable to find a usable engine; tried using: 'pyarrow', 'fastparquet'.\nA suitable version of pyarrow or fastparquet is required for parquet support.\nTrying to import the above resulted in these errors:\n - Missing optional dependency 'pyarrow'. pyarrow is required for parquet support. Use pip or conda to install pyarrow.\n - Missing optional dependency 'fastparquet'. fastparquet is required for parquet support. Use pip or conda to install fastparquet.",
+      "metrics": {}
+    }
+  ],
+  "config": {
+    "modules": [
+      "m1",
+      "m2",
+      "m3",
+      "m4",
+      "m5",
+      "m6",
+      "m7",
+      "m8",
+      "m9",
+      "m10"
+    ],
+    "input_dir": "/home/ec2-user/cx_pulse_2026/data/raw",
+    "output_dir": "/home/ec2-user/cx_pulse_2026/data/output",
+    "model_type": "xgboost"
+  },
+  "summary": {
+    "total_modules": 1,
+    "successful": 0,
+    "failed": 1,
+    "skipped": 0,
+    "total_output_tables": 0,
+    "total_duration_seconds": 0.004129,
+    "modules_detail": [
+      {
+        "module": "m1",
+        "name": "M1: Data Preparation & Quality",
+        "status": "failed",
+        "duration_seconds": 0.002456,
+        "output_tables": 0,
+        "error": "Unable to find a usable engine; tried using: 'pyarrow', 'fastparquet'.\nA suitable version of pyarrow or fastparquet is required for parquet support.\nTrying to import the above resulted in these errors:\n - Missing optional dependency 'pyarrow'. pyarrow is required for parquet support. Use pip or conda to install pyarrow.\n - Missing optional dependency 'fastparquet'. fastparquet is required for parquet support. Use pip or conda to install fastparquet."
+      }
+    ]
+  },
+  "timestamp": "2026-12-13T21:26:08.968209"
+}
